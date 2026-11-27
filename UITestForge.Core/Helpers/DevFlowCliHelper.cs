@@ -197,31 +197,10 @@ internal static class DevFlowCliHelper
 
    /// <summary>
    /// Runs an <c>adb</c> command and returns (stdout, stderr).
-   /// Prefers the ANDROID_HOME / ANDROID_SDK_ROOT environment variable,
-   /// falling back to the common Windows install path and then PATH.
    /// </summary>
    public static async Task<(string Stdout, string Stderr)> RunAdbAsync(string arguments)
    {
-      // Prefer ANDROID_HOME env var, fall back to common Windows install path.
-      var sdkRoot = Environment.GetEnvironmentVariable("ANDROID_HOME")
-         ?? Environment.GetEnvironmentVariable("ANDROID_SDK_ROOT")
-         ?? @"C:\Program Files (x86)\Android\android-sdk";
-      var adbPath = Path.Combine(sdkRoot, "platform-tools", "adb.exe");
-      if (!File.Exists(adbPath))
-         adbPath = "adb";  // fall back to PATH
-
-      var psi = new ProcessStartInfo(adbPath, arguments)
-      {
-         UseShellExecute = false,
-         RedirectStandardOutput = true,
-         RedirectStandardError = true,
-         CreateNoWindow = true,
-      };
-      using var proc = Process.Start(psi)
-         ?? throw new InvalidOperationException("Failed to start adb.");
-      var stdout = await proc.StandardOutput.ReadToEndAsync();
-      var stderr = await proc.StandardError.ReadToEndAsync();
-      await proc.WaitForExitAsync();
-      return (stdout, stderr);
+      var result = await AdbCommandHelper.RunAsync(arguments);
+      return (result.Stdout, result.Stderr);
    }
 }

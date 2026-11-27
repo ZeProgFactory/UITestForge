@@ -11,5 +11,10 @@
         Title="Home"
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
-
+   
+   <ShellContent
+        Title="ADB Console"
+        ContentTemplate="{DataTemplate local:ADBConsolePage}"
+        Route="ADBConsole" />
+   
 </Shell>

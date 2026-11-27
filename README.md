@@ -71,6 +71,7 @@ UITestForge is a cross-platform <a href="https://learn.microsoft.com/dotnet/maui
 - **Script variables** — declare values once with `set NAME value`, reuse them anywhere via `${NAME}`, and drop them again with `unset NAME`. Variables are shared with nested `call`ed scripts, so credentials, routes, or file names live in a single place.
 - **Screenshot capture** — grab screenshots at any point during a run for visual verification.
 - **Native screenshots** — `screenshot native` captures the real device frame through `adb` (Android emulator) or `xcrun simctl` (iOS simulator), including native dialogs, pickers, and status bar that the in-app renderer cannot see.
+- **ADB console** — run commands such as `adb version` and see stdout, stderr, and the exit code in a read-only ScriptPad. ADB is found via the Android SDK environment variables, common SDK locations, or PATH; enter its full executable path in the optional field for another location. Press **Stop** to end a long-running command and display the output collected so far.
 - **Shell navigation** — jump directly to any registered route.
 - **Click-to-select on screenshot** — click a control on the screenshot to select the matching node in the visual tree (ancestors are expanded automatically).
 - **Selection highlight** — selecting a node in the visual tree draws a red rectangle around the corresponding control on the screenshot.

@@ -1,0 +1,22 @@
+﻿<ContentPage
+   xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+   xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+   xmlns:edit="clr-namespace:ZPF.Maui.Script;assembly=ScriptPad"
+   x:Class="UITestForge.ADBConsolePage"
+   Title="ADB Console">
+
+   <Grid Padding="12" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="8">
+      <Entry x:Name="AdbPathEntry" Grid.Row="0"
+             Placeholder="ADB executable path (optional; uses Android SDK or PATH)" />
+      <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+         <Entry x:Name="CommandEntry" Placeholder="adb version" ReturnType="Go"
+                Completed="OnRunClicked" />
+         <Button x:Name="RunButton" Grid.Column="1" Text="Run" Clicked="OnRunClicked" />
+         <Button x:Name="StopButton" Grid.Column="2" Text="Stop" IsEnabled="False" Clicked="OnStopClicked" />
+      </Grid>
+      <Label Grid.Row="2" Text="Output" />
+      <edit:ScriptPad x:Name="OutputPad" Grid.Row="3"
+                      WordWrap="True" ShowLineNumbers="False"
+                      VerticalOptions="Fill" HorizontalOptions="Fill" />
+   </Grid>
+</ContentPage>
