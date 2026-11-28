@@ -5,17 +5,32 @@
    x:Class="UITestForge.ADBConsolePage"
    Title="ADB Console">
 
-   <Grid Padding="12" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="8">
-      <Entry x:Name="AdbPathEntry" Grid.Row="0"
+   <Grid Padding="12" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*" RowSpacing="8">
+      <Entry x:Name="AdbPathEntry" Grid.Row="0" TextChanged="OnAdbPathChanged"
              Placeholder="ADB executable path (optional; uses Android SDK or PATH)" />
-      <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+      <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+         <Picker x:Name="DevicePicker" Title="ADB default (no device selected)" />
+         <Button x:Name="RefreshDevicesButton" Grid.Column="1" Text="Refresh devices" Clicked="OnRefreshDevicesClicked" />
+      </Grid>
+      <Label x:Name="DeviceStatusLabel" Grid.Row="2" Text="Refresh to list connected devices." />
+      <Grid Grid.Row="3" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
          <Entry x:Name="CommandEntry" Placeholder="adb version" ReturnType="Go"
-                Completed="OnRunClicked" />
+                Completed="OnRunClicked" TextChanged="OnCommandTextChanged" />
          <Button x:Name="RunButton" Grid.Column="1" Text="Run" Clicked="OnRunClicked" />
          <Button x:Name="StopButton" Grid.Column="2" Text="Stop" IsEnabled="False" Clicked="OnStopClicked" />
       </Grid>
-      <Label Grid.Row="2" Text="Output" />
-      <edit:ScriptPad x:Name="OutputPad" Grid.Row="3"
+      <Grid Grid.Row="4" ColumnDefinitions="*,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="8">
+         <VerticalStackLayout VerticalOptions="Center">
+            <Label x:Name="OutputStatusLabel" Text="Output" />
+            <Label x:Name="OutputTruncatedLabel" Text="Earlier output discarded (200,000 character limit)." IsVisible="False" />
+         </VerticalStackLayout>
+         <Label Grid.Column="1" Text="Auto-scroll" VerticalOptions="Center" />
+         <Switch x:Name="AutoScrollSwitch" Grid.Column="2" IsToggled="True" />
+         <Button Grid.Column="3" Text="Clear" Clicked="OnClearOutputClicked" />
+         <Button Grid.Column="4" Text="Copy" Clicked="OnCopyOutputClicked" />
+         <Button Grid.Column="5" Text="Save" Clicked="OnSaveOutputClicked" />
+      </Grid>
+      <edit:ScriptPad x:Name="OutputPad" Grid.Row="5"
                       WordWrap="True" ShowLineNumbers="False"
                       VerticalOptions="Fill" HorizontalOptions="Fill" />
    </Grid>
