@@ -19,8 +19,8 @@ Name "UITestForge"
 !define /date DATE "%Y%m%d"
 
 OutFile "E:\OneDrive - ZPF\_Share_\ZPF\${FriendlyAppName}\${FriendlyAppName}.Install.${DATE}.exe"
-!define SourceFiles "D:\GitWare\Apps\UITestForge\UITestForge\bin\Release\net10.0-windows10.0.19041.0\win-x64"
-icon "D:\GitWare\Apps\UITestForge\UITestForge\bin\Release\net10.0-windows10.0.19041.0\win-x64\icon.ico"
+!define SourceFiles "D:\GitWare\Apps\UITestForge\UITestForge\bin\Release\net11.0-windows10.0.19041.0\win-x64"
+icon "D:\GitWare\Apps\UITestForge\UITestForge\bin\Release\net11.0-windows10.0.19041.0\win-x64\icon.ico"
 
 ; Show install details
 ; ShowInstDetails show

@@ -4,7 +4,7 @@ call ..\Clean.bat
 dotnet clean
 ..\UpdateVersionInfoMaui -s -i -ui
 
-dotnet build UITestForge.csproj -f net10.0-windows10.0.19041.0 -c Release /p:Platform="AnyCPU" 
+dotnet build UITestForge.csproj -f net11.0-windows10.0.19041.0 -c Release /p:Platform="AnyCPU" 
 @echo off
 @if %ERRORLEVEL% neq 0 (
     @echo *** Publish failed with error level %ERRORLEVEL% ***
