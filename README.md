@@ -15,6 +15,7 @@ UITestForge is a cross-platform <a href="https://learn.microsoft.com/dotnet/maui
 ## Table of Contents
 
 - [Features](#features)
+- [Screenshots](#screenshots)
 - [Script editor documentation](#script-editor-documentation)
 - [How it works](#how-it-works)
 - [Install](#install)
@@ -81,6 +82,15 @@ UITestForge is a cross-platform <a href="https://learn.microsoft.com/dotnet/maui
 - **Report composition** — append extra slides mid-run with `add-report-page`, and close the deck with an `addsummary` slide listing step counts, pass/fail totals, elapsed time, and every checked page.
 - **Auto-refreshing page checks** — `checkpage` / `checknpage` always re-read the live visual tree before comparing, so checks reflect the app's true current state.
 - **Streaming execution log** — watch each script step run and report success/failure line by line.
+
+---
+
+## Screenshots
+
+| Connect & inspect | Script editor |
+|---|---|
+| ![UITestForge connected to a running app, showing the visual tree inspector](Screenshots/Screenshot01.png) | ![UITestForge script editor running a test script with a streaming execution log](Screenshots/Screenshot02.png) |
+| | ![UITestForge visual tree and inspector](Screenshots/Screenshot03.png) |
 
 ---
 
