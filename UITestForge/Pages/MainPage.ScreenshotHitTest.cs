@@ -98,8 +98,6 @@ public partial class MainPage
    /// no system-bar inset is removed. Increase this value when a control is
    /// only hit by clicking below it, decrease it for the opposite case.
    /// </summary>
-   private double ScreenshotVerticalOffset = -20;
-
    /// <summary>
    /// Returns the path from a root node down to the smallest (and, on a tie, the
    /// deepest) visible node whose bounds contain the given point, or <c>null</c>

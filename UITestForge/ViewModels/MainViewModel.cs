@@ -19,9 +19,7 @@ public partial class MainViewModel : ObservableObject
    private const int RefreshMaxDurationMs = 30_000;
    private const int RefreshGraceAfterFirstAgentMs = 6_000;
 
-   private CancellationTokenSource? _cts;
    private CancellationTokenSource? _refreshCts;
-   private bool _isRefreshing;
 
    // Observable Collections
    public ObservableCollection<DevFlowAgent> Agents { get; } = [];
@@ -157,14 +155,14 @@ public partial class MainViewModel : ObservableObject
             if (p != null)
             {
                Config = p;
-            }
 
-            if (!string.IsNullOrEmpty(p.DataFolder)
-               && Directory.Exists(p.DataFolder)
-               && DataFolder != p.DataFolder)
-            {
-               DataFolder = p.DataFolder;
-               Load();
+               if (!string.IsNullOrEmpty(p.DataFolder)
+                  && Directory.Exists(p.DataFolder)
+                  && DataFolder != p.DataFolder)
+               {
+                  DataFolder = p.DataFolder;
+                  Load();
+               }
             }
          }
          else
@@ -278,47 +276,39 @@ public partial class MainViewModel : ObservableObject
             var selectionLost = false;
             var collectionChanged = false;
 
-            _isRefreshing = true;
-            try
+            // Remove agents that are no longer present
+            for (int i = Agents.Count - 1; i >= 0; i--)
             {
-               // Remove agents that are no longer present
-               for (int i = Agents.Count - 1; i >= 0; i--)
+               if (!incoming.Any(a => a.Id == Agents[i].Id))
                {
-                  if (!incoming.Any(a => a.Id == Agents[i].Id))
-                  {
-                     Agents.RemoveAt(i);
-                     collectionChanged = true;
-                  }
-               }
-
-               // Update existing agents and append new ones
-               for (int i = 0; i < incoming.Count; i++)
-               {
-                  var fresh = incoming[i];
-                  var existing = Agents.FirstOrDefault(a => a.Id == fresh.Id);
-                  if (existing is not null)
-                  {
-                     existing.Project = fresh.Project;
-                     existing.Tfm = fresh.Tfm;
-                     existing.Platform = fresh.Platform;
-                     existing.AppName = fresh.AppName;
-                     existing.Port = fresh.Port;
-                     existing.Version = fresh.Version;
-                     existing.SessionId = fresh.SessionId;
-                     existing.ConnectedAt = fresh.ConnectedAt;
-                  }
-                  else
-                  {
-                     Agents.Insert(i, fresh);
-                     collectionChanged = true;
-                     if (fresh.Id == previousSelectedId)
-                        selectionLost = true;
-                  }
+                  Agents.RemoveAt(i);
+                  collectionChanged = true;
                }
             }
-            finally
+
+            // Update existing agents and append new ones
+            for (int i = 0; i < incoming.Count; i++)
             {
-               _isRefreshing = false;
+               var fresh = incoming[i];
+               var existing = Agents.FirstOrDefault(a => a.Id == fresh.Id);
+               if (existing is not null)
+               {
+                  existing.Project = fresh.Project;
+                  existing.Tfm = fresh.Tfm;
+                  existing.Platform = fresh.Platform;
+                  existing.AppName = fresh.AppName;
+                  existing.Port = fresh.Port;
+                  existing.Version = fresh.Version;
+                  existing.SessionId = fresh.SessionId;
+                  existing.ConnectedAt = fresh.ConnectedAt;
+               }
+               else
+               {
+                  Agents.Insert(i, fresh);
+                  collectionChanged = true;
+                  if (fresh.Id == previousSelectedId)
+                     selectionLost = true;
+               }
             }
 
             if (collectionChanged)

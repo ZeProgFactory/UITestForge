@@ -18,7 +18,7 @@ public partial class MainPage
 
    private async void OnScriptMenuClicked(object? sender, EventArgs e)
    {
-      var choice = await DisplayActionSheet("Script", "Cancel", null, "Load script…", "Save script…");
+      var choice = await DisplayActionSheetAsync("Script", "Cancel", null, "Load script…", "Save script…");
 
       switch (choice)
       {

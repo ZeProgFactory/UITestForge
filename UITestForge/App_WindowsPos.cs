@@ -210,7 +210,7 @@ public class WindowsPos
       {
          //_Window.Title = System.Reflection.Assembly.GetEntryAssembly().GetName().Name;
 
-         _Window.Title = $"{System.Reflection.Assembly.GetEntryAssembly().GetName().Name} - {VersionInfo.Current.sVersion} ({VersionInfo.Current.BuildOn})";
+         _Window.Title = $"{System.Reflection.Assembly.GetEntryAssembly()?.GetName().Name ?? "UITestForge"} - {VersionInfo.Current.sVersion} ({VersionInfo.Current.BuildOn})";
       }
 
       _Window.Created += (_, _) =>

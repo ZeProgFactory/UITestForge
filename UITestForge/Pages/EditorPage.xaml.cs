@@ -155,7 +155,7 @@ string.Empty;
 
       // Optional: Handle load event with custom logic
       // If not handled (Handled = false), the default file picker dialog will be used
-      private async void OnLoadRequested(object sender, LoadRequestedEventArgs e)
+      private async void OnLoadRequested(object? sender, LoadRequestedEventArgs e)
       {
          // Always handle this event ourselves to check for unsaved changes first
          e.Handled = true;
@@ -204,7 +204,7 @@ string.Empty;
 
       // Optional: Handle save event with custom logic
       // If not handled (Handled = false), the default save dialog will be used
-      private void OnSaveRequested(object sender, SaveRequestedEventArgs e)
+      private void OnSaveRequested(object? sender, SaveRequestedEventArgs e)
       {
          // Example: You can implement custom save logic here
          // string textToSave = e.Text;
