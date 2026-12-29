@@ -136,9 +136,27 @@ distinct colours.
 The application decides which language highlighting is active and whether a light or a dark colour
 theme is used; both are usually tied to the system appearance.
 
+In UITestForge, `.df`, `.devflow`, and text script files use DevFlow script highlighting. Known commands,
+labels, variable placeholders, quoted values, numbers, and comments receive distinct styles.
+
 ---
 
-## 9. Frequently asked questions
+## 9. Running UITestForge scripts
+
+Right-click on desktop or long-press on touch inside the UITestForge script editor to open the text
+context menu. Choose **Run script** to execute:
+
+- the selected text when a selection is active, or
+- the current line when no text is selected.
+
+Use the toolbar to open or save `.df` scripts. UITestForge supports labels, `goto`, `call`, variables,
+page and element checks, screenshots, native screenshots, and PowerPoint report commands.
+
+See the repository README for the complete command reference and examples.
+
+---
+
+## 10. Frequently asked questions
 
 **Long lines run off the screen.**
 Enable the **Word Wrap** check box in the toolbar.

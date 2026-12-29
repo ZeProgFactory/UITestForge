@@ -195,7 +195,7 @@ private async void OnShareClicked(object? sender, EventArgs e)
 | `fill` | `fill <automationId> <text>` | Fill text input |
 | `clear` | `clear <automationId>` | Clear text input |
 | `focus` | `focus <automationId>` | Focus an element |
-| Navigate to route (e.g. `navigate //MainPage09`) |
+| `navigate` | `navigate //MainPage09` | Navigate to a Shell route |
 | `scroll` | `scroll <direction\|id>` | Scroll page or element |
 | `screenshot` | `screenshot [path]` | Take screenshot |
 | `wait` | `wait <seconds>` | Wait/delay |
@@ -258,7 +258,7 @@ else if (cmd == "mycommand")
 - **Quick Reference**: `UITestForge/Documentation/Developer-Quick-Reference.md` (this file)
 
 ### Sample Scripts
-- **PPTX Demo**: `UITestForge/SampleScripts/demo_with_report.devflow`
+- **PPTX Demo**: `UITestForge/SampleScripts/demo_with_report.df`
 
 ## Debugging Tips
 
@@ -392,5 +392,5 @@ public async Task TakeScreenshot_CapturesImage()
 ---
 
 **Last Updated**: Migration completed successfully
-**Framework**: .NET 10 MAUI
+**Framework**: .NET 11 MAUI
 **MVVM Toolkit**: CommunityToolkit.Mvvm

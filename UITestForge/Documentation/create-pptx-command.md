@@ -12,7 +12,7 @@ create-pptx [filename] [title]
 - **filename** (optional): The name of the PowerPoint file to create
   - If omitted, auto-generates: `report_yyyyMMdd_HHmmss.pptx`
   - If no extension provided, `.pptx` is automatically appended
-  - Relative paths are saved to the app data directory
+  - Relative paths are saved next to the script folder when one is available
   - Absolute paths are supported
 
 - **title** (optional): The title to display on the report slide
@@ -88,8 +88,8 @@ PptxReportHelper.CreateReport(
 The entire `ScriptEditorHelper` class is wrapped in `#if !ANDROID` to match the availability of `DevFlowCliHelper.RunDevFlowAsync`.
 
 ## Output Location
-- **Relative paths**: `FileSystem.AppDataDirectory` (app data folder)
-- **Absolute paths**: Specified location
+- **Relative paths**: next to the script in `ScriptRunnerCli` and in-app script runs; if no script folder is available, under the local application data `UITestForge` folder
+- **Absolute paths**: specified location
 
 The command outputs the full path of the created file to the execution log:
 ```

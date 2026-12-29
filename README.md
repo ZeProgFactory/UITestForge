@@ -15,10 +15,10 @@ UITestForge is a cross-platform <a href="https://learn.microsoft.com/dotnet/maui
 ## Table of Contents
 
 - [Features](#features)
-- [Screenshots](#screenshots)
 - [Script editor documentation](#script-editor-documentation)
 - [How it works](#how-it-works)
 - [Install](#install)
+  - [Build from source](#build-from-source)
 - [Getting Started](#getting-started)
   - [1. Add DevFlow to your MAUI app](#1-add-devflow-to-your-maui-app)
   - [2. Install the DevFlow CLI](#2-install-the-devflow-cli)
@@ -84,15 +84,6 @@ UITestForge is a cross-platform <a href="https://learn.microsoft.com/dotnet/maui
 
 ---
 
-## Screenshots
-
-| Connect & inspect | Script editor help |
-|---|---|
-| ![UITestForge connected to a running app, showing the visual tree inspector](Screenshots/Screenshot01.png) | ![UITestForge script editor running a test script with a streaming execution log](Screenshots/Screenshot02.png) |
-| ![UITestForge connected to a running app, showing the visual tree inspector](Screenshots/Screenshot03.png)  |
-
----
-
 ## Script editor documentation
 
 - [ScriptPad – User Guide](UITestForge/Documentation/ScriptPad-USER-GUIDE.md) — full walkthrough of the ScriptPad editor: writing, saving, and running scripts, syntax highlighting, flow control, and reporting.
@@ -125,7 +116,32 @@ Running MAUI Application</br>
 
 ## Install
 
-Download the latest release from the [Releases](https://github.com/ZeProgramFactory/UITestForge/releases) page
+Download the latest release from the [Releases](https://github.com/ZeProgramFactory/UITestForge/releases) page.
+
+### Build from source
+
+Requirements:
+
+- .NET 11 SDK
+- .NET MAUI workload
+- Windows 10 build 19041 or later for the Windows target
+- Visual Studio 2026 or the `dotnet` CLI
+
+From the repository root:
+
+```powershell
+dotnet workload restore
+dotnet restore UITestForge.slnx
+dotnet build UITestForge.slnx
+dotnet test UITestForge.slnx
+```
+
+The solution contains:
+
+- `UITestForge.Core` — shared script runner, DevFlow, and report helpers
+- `UITestForge` — the .NET MAUI desktop application
+- `UITestForge.Tests` — MSTest unit tests
+- `UITF` — the unattended command-line script runner
 
 ## Getting Started
 
@@ -211,9 +227,12 @@ Colors follow the active editor theme (dark or light), so highlighting stays rea
 | `screenshot` | Capture a screenshot |
 | `navigate` | Navigate to a Shell route |
 | `scroll` | Scroll the page or an element into view |
+| `set` / `unset` | Define or remove shared script variables |
+| `print` | Write a message to the execution log |
 | `call` | Run another script file inline |
 | `checkpage` | Check the current page (optionally branch if it matches) |
 | `checknpage` | Check the current page (optionally branch if it does *not* match) |
+| `isvisible` / `isnvisible` | Check whether an element is visible and optionally branch |
 | `goto` | Jump to a label |
 | `wait` | Pause execution |
 | `swipeback` | Swipe from the left edge to go back (Android emulator / iOS simulator only) |
@@ -270,7 +289,7 @@ navigate //home
 navigate //MainPage09
 ```
 
-### `scroll down|up
+### `scroll down|up [px]`
 Scrolls the page vertically by a pixel amount (default `300`).
 ```
 scroll down
@@ -477,6 +496,7 @@ ui screenshot --output "screenshot.png" --overwrite
 ui navigate //home
 ui scroll --dy 300
 ui scroll --element "SubmitBtn"
+ui swipeback
 ```
 
 ---
@@ -484,10 +504,9 @@ ui scroll --element "SubmitBtn"
 ## Restrictions and next steps
 
 - Communication with DevFlow is currently based on the CLI. Implementing a dedicated API is one of the next steps.
-- A command-line version of UITestForge itself.
+- Expand UITF with richer CI reporting and configuration options.
 - Check and adapt UITestForge for macOS.
 - Enhance the UI overall.
-- *"Snippet buttons"* — quickly insert common command templates into the script editor.
 - …
 
 ---

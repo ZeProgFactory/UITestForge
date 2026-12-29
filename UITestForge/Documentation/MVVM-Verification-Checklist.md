@@ -51,7 +51,7 @@
 
 ### Phase 7: Documentation
 - [x] Created `create-pptx-command.md` documentation
-- [x] Created sample script: `demo_with_report.devflow`
+- [x] Created sample script: `demo_with_report.df`
 - [x] Created MVVM migration summary document
 
 ## ✅ Compilation Status
@@ -167,7 +167,7 @@
 
 ### Created
 1. ✅ `UITestForge/ViewModels/MainViewModel.cs`
-2. ✅ `UITestForge/SampleScripts/demo_with_report.devflow`
+2. ✅ `UITestForge/SampleScripts/demo_with_report.df`
 3. ✅ `UITestForge/Documentation/create-pptx-command.md`
 4. ✅ `UITestForge/Documentation/MVVM-Migration-Summary.md`
 

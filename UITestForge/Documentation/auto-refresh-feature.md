@@ -50,7 +50,7 @@ The auto-refresh feature is implemented through a callback mechanism:
 - Added tips about performance considerations
 
 #### 5. Sample Scripts
-- Created `auto_refresh_page_check.devflow` demonstrating the feature
+- Created `auto_refresh_page_check.df` demonstrating the feature
 
 ## Benefits
 

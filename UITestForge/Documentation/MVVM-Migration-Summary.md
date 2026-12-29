@@ -167,7 +167,7 @@ Uses `CommunityToolkit.Maui.Storage.FileSaver`:
 ```csharp
 private async void OnScriptSaveClicked(object? sender, EventArgs e)
 {
-    var filename = $"script_{DateTime.Now:yyyyMMdd_HHmmss}.devflow";
+    var filename = $"script_{DateTime.Now:yyyyMMdd_HHmmss}.df";
     using var stream = new MemoryStream(Encoding.UTF8.GetBytes(ScriptEditor.Text));
     var result = await FileSaver.Default.SaveAsync(filename, stream, CancellationToken.None);
     // ... handle result
@@ -243,7 +243,7 @@ internal static class ScriptEditorHelper
 ## Sample Files Created
 
 ### 1. Script Example with PPTX
-**Location**: `UITestForge/SampleScripts/demo_with_report.devflow`
+**Location**: `UITestForge/SampleScripts/demo_with_report.df`
 ```devflow
 # Take before screenshot
 screenshot before.png
@@ -304,7 +304,7 @@ UITestForge/
 ├── MainPage.xaml                 (✅ UPDATED - data bindings)
 ├── MainPage.xaml.cs              (✅ REFACTORED - thin view layer)
 ├── SampleScripts/
-│   └── demo_with_report.devflow  (✅ NEW - demo script)
+│   └── demo_with_report.df       (✅ NEW - demo script)
 └── Documentation/
     └── create-pptx-command.md     (✅ NEW - command docs)
 ```

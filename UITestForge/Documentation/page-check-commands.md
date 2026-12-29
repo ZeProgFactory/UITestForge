@@ -5,7 +5,7 @@ UITestForge provides two complementary commands for conditional script execution
 > **Note:** Both commands automatically refresh the visual tree to get the current page name before performing the check, ensuring the most up-to-date page information.
 
 ## checkpage
-**Syntax:** `checkpage <pageName> <label>`
+**Syntax:** `checkpage <pageName> [label]`
 
 **Behavior:** Refreshes the visual tree, then if the current page IS the specified page, jump to the label. Otherwise, continue with the next line.
 
@@ -30,7 +30,7 @@ In this example:
 ---
 
 ## checknpage
-**Syntax:** `checknpage <pageName> <label>`
+**Syntax:** `checknpage <pageName> [label]`
 
 **Behavior:** Refreshes the visual tree, then if the current page is NOT the specified page, jump to the label. Otherwise, continue with the next line.
 
@@ -65,7 +65,7 @@ In this example:
 ```
 # If we're not on login page (already logged in), skip login section
 checknpage LoginPage skipLogin
-call common_login.devflow
+call common_login.df
 
 skipLogin:
 tap DashboardBtn
@@ -85,7 +85,7 @@ tap RetryBtn
 goto end
 
 handleLogin:
-call common_login.devflow
+call common_login.df
 
 end:
 screenshot final_state.png
@@ -108,7 +108,7 @@ tap GoToSetupBtn
 ## Tips
 
 1. **Case-Insensitive:** Page names are compared case-insensitively
-2. **Label Required:** Both commands require a valid label that exists in the script
+2. **Optional Label:** The label is optional. If omitted, the command only records the checked page for `addsummary`.
 3. **Complementary:** Use `checkpage` for "if yes" logic, `checknpage` for "if no" logic
 4. **Combine with goto:** Can be combined with explicit `goto` commands for complex flows
 5. **Error Handling:** If the label doesn't exist, an error is logged and execution continues
